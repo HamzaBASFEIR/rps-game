@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock · Paper · Scissors — Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <main class="arena">
+    <button class="menu-btn" id="menuBtn" title="Back to menu">☰ Menu</button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode" title="Toggle theme">
+      <span class="theme-icon">🌙</span>
+    </button>
+
+    <span class="mode-badge" id="modeBadge" hidden></span>
+
+    <header class="hud">
+      <h1 class="title">R<span class="dot">·</span>P<span class="dot">·</span>S <span class="sub">ARENA</span></h1>
+      <p class="tagline">Best your rival. Read the round. Claim the crown.</p>
+    </header>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card you">
+        <span class="score-label">YOU</span>
+        <span class="score-value" id="playerScore">0</span>
+      </div>
+      <div class="round-pill">
+        <span class="round-label">ROUND</span>
+        <span class="round-value" id="roundCount">1</span>
+      </div>
+      <div class="score-card cpu">
+        <span class="score-label" id="cpuLabel">CPU</span>
+        <span class="score-value" id="cpuScore">0</span>
+      </div>
+    </section>
+
+    <section class="battlefield" aria-live="polite">
+      <div class="fighter player-side">
+        <div class="hand-shell" id="playerHand"><span class="hand-emoji">✊</span></div>
+        <span class="fighter-tag">YOU</span>
+      </div>
+
+      <div class="vs-core">
+        <div class="verdict" id="verdict">CHOOSE</div>
+        <div class="vs-badge">VS</div>
+      </div>
+
+      <div class="fighter cpu-side">
+        <div class="hand-shell" id="cpuHand"><span class="hand-emoji">✊</span></div>
+        <span class="fighter-tag" id="cpuTag">CPU</span>
+      </div>
+    </section>
+
+    <section class="choices" aria-label="Make your move">
+      <button class="choice" data-move="rock" aria-label="Play Rock">
+        <span class="choice-emoji">✊</span>
+        <span class="choice-name">Rock</span>
+      </button>
+      <button class="choice" data-move="paper" aria-label="Play Paper">
+        <span class="choice-emoji">✋</span>
+        <span class="choice-name">Paper</span>
+      </button>
+      <button class="choice" data-move="scissors" aria-label="Play Scissors">
+        <span class="choice-emoji">✌️</span>
+        <span class="choice-name">Scissors</span>
+      </button>
+    </section>
+
+    <footer class="controls">
+      <p class="status" id="status">Pick your weapon to begin the duel.</p>
+      <button class="reset" id="resetBtn">↺ Reset Match</button>
+    </footer>
+  </main>
+
+  <!-- Start menu -->
+  <div class="overlay" id="menu">
+    <div class="overlay-card">
+      <h2 class="overlay-title">Choose your battle</h2>
+      <p class="overlay-sub">Pick an opponent to begin.</p>
+      <div class="mode-grid">
+        <button class="mode-btn" id="modeRobot">
+          <span class="mode-emoji">🤖</span>
+          <span class="mode-name">VS ROBOT</span>
+          <span class="mode-desc">Duel the CPU instantly</span>
+        </button>
+        <button class="mode-btn" id="modeMulti">
+          <span class="mode-emoji">👥</span>
+          <span class="mode-name">MULTIPLAYER</span>
+          <span class="mode-desc">Share a link &amp; play a friend</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multiplayer lobby -->
+  <div class="overlay" id="lobby" hidden>
+    <div class="overlay-card">
+      <h2 class="overlay-title" id="lobbyTitle">Multiplayer</h2>
+      <p class="overlay-sub" id="lobbyStatus">Creating your room…</p>
+
+      <div class="share-box" id="shareBox" hidden>
+        <input type="text" id="shareLink" readonly aria-label="Shareable game link" />
+        <button id="copyBtn" class="copy-btn">Copy</button>
+      </div>
+      <p class="share-hint" id="shareHint" hidden>Send this link to a friend. The duel starts when they join.</p>
+
+      <div class="spinner" id="lobbySpinner"></div>
+      <button class="ghost-btn" id="lobbyBack">← Back to menu</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
